@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import TicketDemo from '../components/TicketDemo';
+import Experiments from '../components/Experiments.astro';
+import Primitives from '../components/Primitives.astro';
+import FrameBudget from '../components/FrameBudget.astro';
+import Models from '../components/Models.astro';
+import CodeSection from '../components/CodeSection.astro';
+import Benchmarks from '../components/Benchmarks';
+import Faq from '../components/Faq.astro';
+import CtaFooter from '../components/CtaFooter.astro';
+---
+
+<BaseLayout
+  title="Blink · Local AI decisions in your browser"
+  description="Classify messages, check conditions and score inputs locally with Blink. Try the in-browser demo or benchmark your device."
+>
+  <Header isHome={true} />
+  <main id="main">
+    <Hero />
+    <TicketDemo client:visible />
+    <Experiments />
+    <Primitives />
+    <FrameBudget />
+    <Models />
+    <CodeSection />
+    <Benchmarks client:visible />
+    <Faq />
+    <CtaFooter />
+  </main>
+
+  <script>
+    import { initLanding } from '../lib/landing-client';
+    import '../lib/plates.js';
+    initLanding();
+  </script>
+</BaseLayout>

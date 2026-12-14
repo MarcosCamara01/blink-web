@@ -1,0 +1,19 @@
+---
+import { FAQ_ITEMS } from '../data/blink-data';
+---
+
+<section class="section wrap" id="faq" aria-labelledby="faq-h">
+  <div>
+    <h2 class="big" id="faq-h">Frequently asked questions</h2>
+  </div>
+  <div>
+    {
+      FAQ_ITEMS.map((item) => (
+        <details>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

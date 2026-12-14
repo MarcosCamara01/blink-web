@@ -1,0 +1,237 @@
+#play form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--white);
+}
+.ticket-input,
+.ticket-results {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 3vw, 44px);
+}
+.ticket-input label,
+.ticket-label {
+  font: 600 15px / 1.3 var(--sans);
+}
+#ticket {
+  resize: vertical;
+  width: 100%;
+  min-height: 108px;
+  padding: 14px 16px;
+  margin: 14px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--well);
+  color: var(--ink);
+  font: 400 clamp(17px, 1.4vw, 20px) / 1.4 var(--sans);
+}
+#ticket:focus-visible {
+  outline-color: var(--violet);
+}
+.ticket-examples,
+.ticket-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ticket-examples {
+  position: relative;
+  isolation: isolate;
+}
+.sample-marker {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--violet-soft);
+  opacity: 0;
+}
+.sample-marker.selected {
+  opacity: 1;
+}
+.ticket-examples button {
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 7px 12px;
+  font: 500 14px / 1.2 var(--sans);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 120ms var(--ease), border-color 150ms ease;
+}
+.ticket-examples button:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ticket-examples button:hover {
+    border-color: var(--ink3);
+  }
+}
+.ticket-examples [aria-pressed="true"] {
+  color: #5222c4;
+  border-color: transparent;
+}
+.ticket-action {
+  gap: 10px 16px;
+  margin-top: 26px;
+}
+.ticket-action button[type="submit"] {
+  display: grid;
+  gap: 0;
+  place-items: center;
+}
+.ticket-action button[aria-busy="true"] {
+  opacity: 1;
+}
+.submit-label,
+.submit-busy {
+  grid-area: 1 / 1;
+}
+.submit-busy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+}
+.submit-busy::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ffffff60;
+  border-top-color: white;
+  border-radius: 50%;
+}
+[aria-busy="true"] .submit-busy {
+  opacity: 1;
+}
+[aria-busy="true"] .submit-label {
+  opacity: 0;
+}
+.ticket-action small {
+  position: relative;
+}
+.load-track {
+  position: absolute;
+  inset: auto 0 -6px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.load-track i {
+  display: block;
+  height: 2px;
+  background: var(--violet);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.ticket-label strong {
+  font-weight: inherit;
+}
+.ticket-results p {
+  min-height: 2.8em;
+  font-variant-numeric: tabular-nums;
+}
+.ticket-action small,
+.ticket-results p,
+.ticket-label span {
+  font: 500 14px / 1.4 var(--sans);
+  color: var(--ink2);
+}
+.ticket-results {
+  border-left: 1px solid var(--line);
+  background: #fafafa;
+}
+.ticket-label,
+.ticket-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ticket-results output {
+  flex: 1;
+  display: grid;
+  align-content: space-evenly;
+  gap: 20px;
+  margin: 24px 0;
+}
+.ticket-row {
+  font-size: clamp(17px, 1.45vw, 21px);
+}
+.ticket-row b {
+  font: 400 15px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.ticket-track {
+  margin-top: 8px;
+  width: 100%;
+  background: #ebe9f2;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ticket-track i {
+  display: block;
+  transform-origin: left;
+  transform: scaleX(0);
+  height: 5px;
+  background: #9993ac;
+}
+@keyframes ticket-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sample-marker {
+    transition: clip-path 180ms var(--ease), opacity 120ms ease;
+  }
+  form:not(.instant-result) .ticket-track i {
+    transition: transform 240ms var(--ease);
+  }
+  form:not(.instant-result) .submit-label,
+  form:not(.instant-result) .submit-busy {
+    transition: opacity 160ms ease;
+  }
+  form:not(.instant-result) [aria-busy="true"] .submit-busy::before {
+    animation: ticket-spin 0.7s linear infinite;
+  }
+  form:not(.instant-result)[data-phase="loading"] .load-track i {
+    transition: transform 120ms linear;
+  }
+}
+.previous output {
+  opacity: 0.65;
+}
+:not(.previous) > .ticket-results .ticket-row.winner {
+  color: #5927da;
+  font-weight: 600;
+}
+:not(.previous) > .ticket-results .ticket-row.winner i {
+  background: var(--violet);
+}
+#play [data-phase="error"] p {
+  color: #9c2a0a;
+}
+@media (max-width: 760px) {
+  #play form {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 22px;
+  }
+  .ticket-input,
+  .ticket-results {
+    padding: 20px 16px;
+  }
+  .ticket-results {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .ticket-examples button {
+    padding: 10px;
+  }
+  .ticket-action {
+    margin-top: 18px;
+  }
+}

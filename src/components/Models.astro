@@ -1,0 +1,81 @@
+---
+import { MODEL_CARDS } from '../data/blink-data';
+---
+
+<section class="section" id="models" aria-labelledby="models-h">
+  <div class="wrap">
+    <h2 class="big" id="models-h">Models</h2>
+    <p class="lede">
+      Compare download size, accuracy and warm latency where available. The ticket demo uses a
+      separate, smaller model called Blink Native.
+    </p>
+  </div>
+  <div class="mc-wrap">
+    <div class="mc-track" id="mcTrack" tabindex="0" aria-label="Model cards, scroll sideways">
+      {
+        MODEL_CARDS.map((m, i) => {
+          const w = m.ms ? (m.ms / 16.7 / 2).toFixed(4) : '0';
+          return (
+            <article class={`mc${m.id === 'blink-v3' ? ' is-v3' : ''}`} style={`--i:${i}`}>
+              <h3>{m.id}</h3>
+              <div class="mc-vis" aria-hidden="true">
+                <div class={`ff${m.ms ? '' : ' dashed'}`}>
+                  <div class="ff-frame" />
+                  <div class="ff-frame" />
+                  {m.ms && (
+                    <div class="ff-bar" style={`--w:${w}`}>
+                      <i />
+                    </div>
+                  )}
+                </div>
+                <div class="ff-ax" data-axis>
+                  <span style="left:0">0</span>
+                  <span style="left:50%">16.7</span>
+                  <span style="left:100%">33.4 ms</span>
+                </div>
+                <div class="ff-lbl">
+                  {m.fit}
+                  <span>{m.lat}</span>
+                </div>
+              </div>
+              <p class="mc-tag">{m.tag}</p>
+              <dl>
+                {m.rows.map(([k, v]) => (
+                  <>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </>
+                ))}
+              </dl>
+            </article>
+          );
+        })
+      }
+    </div>
+    <div class="wrap mc-ctl">
+      <div class="mc-prog" aria-hidden="true"><i id="mcProg"></i></div>
+      <button class="ibtn" id="mcPrev" type="button" aria-label="Previous model">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M10 3L5 8l5 5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </button>
+      <button class="ibtn" id="mcNext" type="button" aria-label="Next model">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M6 3l5 5-5 5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>

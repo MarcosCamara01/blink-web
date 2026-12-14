@@ -1,0 +1,45 @@
+{
+  "default_temperature": 2.3,
+  "temperatures_by_type": {
+    "noul": 2.3,
+    "choice": 2.3,
+    "score": 2.3
+  },
+  "dev_onnx_metrics": {
+    "all": {
+      "n": 4999,
+      "T": 2.3,
+      "acc": 67.43,
+      "nll": 0.814,
+      "brier": 0.2185
+    },
+    "noul": {
+      "n": 2261,
+      "T": 2.5,
+      "acc": 77.18,
+      "nll": 0.5191,
+      "brier": 0.1636
+    },
+    "choice": {
+      "n": 2133,
+      "T": 2.15,
+      "acc": 56.87,
+      "nll": 1.0745,
+      "brier": 0.2694
+    },
+    "score": {
+      "n": 605,
+      "T": 1.475,
+      "acc": 68.26,
+      "nll": 0.9147,
+      "brier": 0.2291
+    }
+  },
+  "elapsed_sec": 326.8,
+  "unified_temperature": 2.3,
+  "temperatures_by_type_per_primitive": {
+    "noul": 2.5,
+    "choice": 2.15,
+    "score": 1.475
+  }
+}

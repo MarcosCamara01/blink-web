@@ -1,0 +1,196 @@
+---
+const laneCells = Array.from({ length: 38 }, (_, i) => i);
+const prefillCells = Array.from({ length: 24 }, (_, i) => i);
+const candDots = new Set([17, 52, 89, 126]);
+const headDots = Array.from({ length: 144 }, (_, i) => i);
+---
+
+<section class="section wrap" id="frame" aria-labelledby="frame-h">
+  <h2 class="big" id="frame-h">Inference time</h2>
+  <p class="lede">
+    At 60 frames per second, each frame lasts 16.7 ms. Compare that budget with a warm question on
+    blink-v3, after the model has read the input.
+  </p>
+  <figure class="fb card" id="fb">
+    <div class="fb-row">
+      <div class="fb-stat">
+        <span class="k">One frame at 60 fps</span>
+        <span class="v">16.7<small> ms</small></span>
+      </div>
+      <div class="fb-stat is-v">
+        <span class="k">blink-v3 · warm, per question, WebGPU</span>
+        <span class="v">10.4<small> ms</small></span>
+      </div>
+      <span class="tag">
+        <span class="tag-dot" aria-hidden="true"></span>Illustrative replay · slowed 100×
+      </span>
+    </div>
+    <div class="fb-track" aria-hidden="true">
+      <div class="fb-fill"><div class="fb-fill-i" id="fbFill"></div></div>
+      <div class="fb-idle"><div class="fb-idle-i" id="fbIdle"></div></div>
+      <div class="fb-idle-t" id="fbIdleT">idle · the rest of the frame is yours</div>
+      <div class="fb-cut"><span class="fb-chip">decided</span></div>
+      <div class="fb-ph" id="fbPh"><span class="fb-clock" id="fbClock" data-sim>0.0 ms</span></div>
+    </div>
+    <div class="fb-ticks" aria-hidden="true"></div>
+    <div class="fb-axis" data-axis aria-hidden="true">
+      <span style="left:0">0</span>
+      <span class="hide-sm" style="left:29.94%">5</span>
+      <span style="left:59.88%">10</span>
+      <span class="hide-sm" style="left:89.82%">15</span>
+      <span style="left:100%">16.7 ms</span>
+    </div>
+    <figcaption>
+      Illustration based on a reference run. Download, model startup and input processing are
+      excluded.
+    </figcaption>
+  </figure>
+
+  <section id="method" aria-labelledby="method-h">
+    <div>
+      <h2 id="method-h">Measure latency on your device</h2>
+      <a class="pill pill-dark" href="/bench">
+        Open benchmark <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <dl>
+      <div>
+        <dt>Reference</dt>
+        <dd>
+          The reference blink-v3 time covers a warm WebGPU question. The report omits the GPU model,
+          browser version, startup time and cold latency.
+        </dd>
+      </div>
+      <div>
+        <dt>Startup</dt>
+        <dd>
+          The benchmark defaults to Blink Native (included in this site). Choose blink-v3 when
+          hosting the reference weights locally (~160 MiB on WebGPU).
+        </dd>
+      </div>
+      <div>
+        <dt>Cold</dt>
+        <dd>
+          The local test clears the input cache before the first call. Blink reads the full message
+          with the model already loaded.
+        </dd>
+      </div>
+      <div>
+        <dt>Warm</dt>
+        <dd>
+          Blink reuses the same message. The test reports the median of five repeats for batches of
+          1, 4 and 8 questions.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <figure
+    class="lane-card card"
+    id="lane"
+    aria-label="A 400 millisecond lane. Gray band from 100 to 400 ms marks a human blink. Thin lines mark 60 fps frames. 38 violet cells, each 10.4 ms, fill the lane."
+  >
+    <div class="lane-top">
+      <div class="lane-count">
+        <b>38</b>
+        <span>warm blink-v3 answers inside one slow human blink</span>
+      </div>
+      <div class="lane-legend">
+        <span><i style="background:var(--violet)"></i>one answer · 10.4 ms</span>
+        <span>
+          <i style="width:2px;border-radius:0;background:rgba(11,11,11,.4);margin-left:4px;margin-right:11px"></i>one frame · 16.7 ms
+        </span>
+        <span>
+          <i style="background:var(--well);box-shadow:inset 0 0 0 1px var(--line)"></i>a human blink · 100–400 ms
+        </span>
+      </div>
+    </div>
+    <div class="lane" aria-hidden="true">
+      <div class="lane-band"><span>a human blink</span></div>
+      <div class="lane-frames"></div>
+      <div class="lane-cells" id="laneCells">
+        {laneCells.map((i) => <i style={`left:${i * 2.6}%;--i:${i}`} />)}
+      </div>
+    </div>
+    <div class="lane-ax" data-axis aria-hidden="true">
+      <span style="left:0">0</span>
+      <span style="left:25%">100</span>
+      <span style="left:50%">200</span>
+      <span style="left:75%">300</span>
+      <span style="left:100%">400 ms</span>
+    </div>
+    <p class="lane-note">
+      Arithmetic on the measured warm latency. Real throughput depends on your hardware.
+    </p>
+  </figure>
+
+  <div class="how">
+    <article class="how-c card" data-reveal>
+      <div class="how-v">
+        <div class="mv-prefill">
+          <div class="mv-lines">
+            <i style="width:64px"></i>
+            <i style="width:48px"></i>
+            <i style="width:58px"></i>
+            <i style="width:34px"></i>
+          </div>
+          <span class="mv-arrow">→</span>
+          <div class="mv-grid" id="mvGrid">
+            {prefillCells.map((i) => <i style={`--i:${i}`} />)}
+          </div>
+        </div>
+      </div>
+      <span class="pn">01</span>
+      <h3>Prefill once.</h3>
+      <p>
+        The state, whether a ticket or a JSON game state, is encoded into GPU memory in a single
+        pass.
+      </p>
+    </article>
+    <article class="how-c card" data-reveal>
+      <div class="how-v">
+        <div class="mv-cache">
+          <div class="mv-qs">
+            <span>isUrgent</span>
+            <span>intent</span>
+            <span>frustration</span>
+          </div>
+          <span class="mv-arrow">→</span>
+          <div class="mv-block"><b>HIT</b>KV/Conv</div>
+        </div>
+      </div>
+      <span class="pn">02</span>
+      <h3>Reuse the cache.</h3>
+      <p>
+        Every question reuses the cached prefix from a shared VRAM KV/Conv cache. KV HIT diff = 0.0.
+      </p>
+    </article>
+    <article class="how-c card" data-reveal>
+      <div class="how-v">
+        <div class="mv-dots" id="mvDots">
+          {headDots.map((i) => <i class={candDots.has(i) ? 'c' : undefined} />)}
+        </div>
+      </div>
+      <span class="pn">03</span>
+      <h3>Read one token.</h3>
+      <p>
+        A lossless FP16 Decision Head over K ≤ 144 candidate tokens, about 0.25 MB, replaces the
+        full-vocabulary lm_head.
+      </p>
+    </article>
+    <article class="how-c card" data-reveal>
+      <div class="how-v">
+        <div class="mv-zero">
+          <b>0</b>
+          <span class="seg"><span>WebGPU</span><span>WASM</span></span>
+        </div>
+      </div>
+      <span class="pn">04</span>
+      <h3>Never decode.</h3>
+      <p>
+        Zero autoregressive steps. WebGPU or WASM on compatible devices, inside a Web Worker. 100%
+        local.
+      </p>
+    </article>
+  </div>
+</section>

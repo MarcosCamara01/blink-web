@@ -1,0 +1,55 @@
+---
+import { GITHUB_REPO_URL } from '../data/blink-data';
+---
+
+<section class="cta wrap" aria-labelledby="cta-h">
+  <div class="cta-plate hp" role="img" aria-label="A halftone eye that closes and opens.">
+    <canvas id="ctaEye"></canvas>
+  </div>
+  <h2 id="cta-h">Test a message of your own</h2>
+  <p>See which team Blink picks and how long it takes on this device.</p>
+  <div class="ctas">
+    <a class="pill pill-dark" href="#play">
+      Try Blink <span class="arr" aria-hidden="true">→</span>
+    </a>
+    <a class="pill pill-line" href="/bench">Run device benchmark</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p class="tagl">Blink</p>
+      <p class="small">On-device machine learning for the web.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#play">Live demo</a></li>
+        <li><a href="/bench">WebGPU Bench</a></li>
+        <li><a href="#primitives">Primitives</a></li>
+        <li><a href="#benchmarks">Evaluations</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Models</h4>
+      <ul>
+        <li><a href="#models">blink-v3</a></li>
+        <li><a href="#models">blink-v2-pro</a></li>
+        <li><a href="#models">blink-v2-nano</a></li>
+        <li><a href="#models">blink-v4</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="#code">Developers</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#method">Timing method</a></li>
+        <li>
+          <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>

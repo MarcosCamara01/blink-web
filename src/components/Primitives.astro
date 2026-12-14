@@ -1,0 +1,280 @@
+<section class="section wrap" id="primitives" aria-labelledby="prims-h">
+  <h2 class="big" id="prims-h">How Blink makes a decision</h2>
+  <p class="lede">
+    Ask a yes or no question, choose from a list or rate something on a scale. The interactive
+    examples below use illustrative values.
+  </p>
+  <ol class="prim-list">
+    <li>
+      <a href="#ch-noul">
+        <span class="pplate hp" aria-hidden="true"><canvas data-plate="moon"></canvas></span>
+        <span class="prim-top"><span class="pn">01</span><span class="pg">a toggle</span></span>
+        <code class="pname">noul</code>
+        <span class="ptype">→ number, 0..1</span>
+        <p>Calibrated binary probability. Groundedness, guardrails, yes/no checks.</p>
+      </a>
+    </li>
+    <li>
+      <a href="#ch-choice">
+        <span class="pplate hp" aria-hidden="true"><canvas data-plate="arches"></canvas></span>
+        <span class="prim-top"><span class="pn">02</span><span class="pg">a wheel</span></span>
+        <code class="pname">choice</code>
+        <span class="ptype">→ one of your keys</span>
+        <p>
+          Single-pass K-way classification, K = 2..12, with normalized-entropy confidence and
+          optional permutation debiasing.
+        </p>
+      </a>
+    </li>
+    <li>
+      <a href="#ch-score">
+        <span class="pplate hp" aria-hidden="true"><canvas data-plate="sundial"></canvas></span>
+        <span class="prim-top"><span class="pn">03</span><span class="pg">a ruler</span></span>
+        <code class="pname">score</code>
+        <span class="ptype">→ number, 0..1</span>
+        <p>Probability-weighted ordinal score over your own rubric of N = 3..10 levels.</p>
+      </a>
+    </li>
+  </ol>
+</section>
+
+<div class="chapters">
+  <!-- Chapter 1: noul -->
+  <section class="chapter stage-right" id="ch-noul" aria-labelledby="ch1-h">
+    <div class="ch-stage">
+      <div class="ch-prog" aria-hidden="true">
+        <span class="cp now"><i><b></b></i><code>noul</code></span>
+        <span class="cp"><i></i><code>choice</code></span>
+        <span class="cp"><i></i><code>score</code></span>
+      </div>
+      <div class="stage-card" id="noulCard">
+        <div class="sc-head">
+          <span class="q">Is this a fruit?</span>
+          <code class="chip">noul</code>
+        </div>
+        <div class="noul-subj">
+          <span class="noul-word" id="noulWord">“apple”</span>
+        </div>
+        <div class="noul-mid">
+          <button class="tg" id="tg" type="button" aria-label="Ask about the next word">
+            <span class="tg-fill"></span>
+            <span class="tg-lbl tg-yes" aria-hidden="true">yes</span>
+            <span class="tg-lbl tg-no" aria-hidden="true">no</span>
+            <span class="tg-knob"><span class="tg-knob-i"></span></span>
+          </button>
+          <div class="noul-read" data-sim>
+            <span class="pl" aria-hidden="true">p</span>
+            <span class="odo" id="odo" aria-hidden="true">
+              <span>0</span><span>.</span>
+              <span class="odo-col">
+                <span class="odo-strip">
+                  <i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i>
+                </span>
+              </span>
+              <span class="odo-col">
+                <span class="odo-strip">
+                  <i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i>
+                </span>
+              </span>
+            </span>
+            <span class="sr" id="noulSr" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="pscale" aria-hidden="true">
+          <div class="pscale-line"></div>
+          <div class="pscale-mid"></div>
+          <div class="pscale-dot" id="pdot"></div>
+          <div class="pscale-ax" data-axis>
+            <span>0</span><span>flips at 0.5</span><span>1</span>
+          </div>
+        </div>
+        <div class="noul-chips" role="group" aria-label="Pick a word to ask about" id="noulChips">
+        </div>
+        <div class="sc-foot">
+          <code class="ts">
+            <b>answers.isFruit.noul</b>: number <span style="color:var(--mute)">// 0..1, calibrated</span>
+          </code>
+          <span class="sim-lbl">Illustrative replay · try Blink Native above for real inference</span>
+        </div>
+      </div>
+    </div>
+    <div class="ch-beats">
+      <article class="beat">
+        <h2 class="ch-name" id="ch1-h">noul</h2>
+        <h3>Binary probability</h3>
+        <p>
+          Ask “Is this a fruit?” about one word. Blink returns a calibrated probability between 0
+          and 1, and your app decides where the switch flips.
+        </p>
+      </article>
+      <article class="beat">
+        <h3>Changing the input</h3>
+        <p>
+          Swap the apple for a chair and the probability falls, so the switch follows. No rule fired
+          and no text was generated. The answer was read from single-token logits.
+        </p>
+      </article>
+      <article class="beat">
+        <h3>Interpreting uncertainty</h3>
+        <p>
+          A tomato is a fruit to a botanist and a vegetable to a cook. A calibrated model says so
+          with its number instead of pretending to be sure. <span class="nw">blink-v3</span> uses a
+          frozen temperature, T* = 1.3148, never re-tuned on test.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Chapter 2: choice -->
+  <section class="chapter" id="ch-choice" aria-labelledby="ch2-h">
+    <div class="ch-stage">
+      <div class="ch-prog" aria-hidden="true">
+        <span class="cp done"><i></i><code>noul</code></span>
+        <span class="cp now"><i><b></b></i><code>choice</code></span>
+        <span class="cp"><i></i><code>score</code></span>
+      </div>
+      <div class="stage-card" id="choiceCard">
+        <div class="sc-head">
+          <span class="q">Which intent is this ticket?</span>
+          <code class="chip">choice · K = 4</code>
+        </div>
+        <div
+          class="wheel"
+          id="wheel"
+          role="img"
+          aria-label="A wheel of four intents. Blink’s pick is billing."
+        >
+          <div class="wheel-band"></div>
+          <svg class="wheel-arrow" viewBox="0 0 30 26" aria-hidden="true">
+            <path
+              d="M2 13h24M16 3l10 10-10 10"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+          <div class="wheel-rows" id="wheelRows"></div>
+          <div id="wheelPs" data-sim></div>
+        </div>
+        <div class="choice-foot">
+          <div class="conf" data-sim>
+            <span>confidence</span><b id="conf">0.59</b><span>normalized entropy</span>
+          </div>
+          <button class="pill pill-line sm" id="spin" type="button">
+            Flick it <span class="arr" aria-hidden="true">↻</span>
+          </button>
+        </div>
+        <div class="sc-foot">
+          <code class="ts">
+            <b>answers.intent.choice</b>: 'billing' | 'technical_bug' | 'account_cancel' | 'general_inquiry'
+          </code>
+          <span class="sim-lbl">Illustrative replay · run the live demo above for real numbers</span>
+        </div>
+      </div>
+    </div>
+    <div class="ch-beats">
+      <article class="beat">
+        <h2 class="ch-name" id="ch2-h">choice</h2>
+        <h3>Category selection</h3>
+        <div class="ticket">
+          <div class="tk-h"><span>Support triage</span><span>state.message</span></div>
+          <blockquote>
+            “I’ve been trying to connect my Stripe account for 3 days and I’ve been charged twice
+            for this month’s subscription. I need a refund today or I’m canceling everything.”
+          </blockquote>
+        </div>
+      </article>
+      <article class="beat">
+        <h3>Comparing options</h3>
+        <p>
+          Four intents, one forward pass over the cached state. Blink reads a logit per option from
+          the Decision Head and normalizes them. The spin you are scrolling through is the
+          slow-motion version of 10.4 ms.
+        </p>
+      </article>
+      <article class="beat">
+        <h3>Routing a billing request</h3>
+        <p>
+          The pick snaps to center. Every other intent blurs and fades in proportion to how unlikely
+          it is. Optional permutation debiasing keeps the answer stable when you reorder the
+          options. Grab the wheel and flick it: same state, same answer.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Chapter 3: score -->
+  <section class="chapter stage-right" id="ch-score" aria-labelledby="ch3-h">
+    <div class="ch-stage">
+      <div class="ch-prog" aria-hidden="true">
+        <span class="cp done"><i></i><code>noul</code></span>
+        <span class="cp done"><i></i><code>choice</code></span>
+        <span class="cp now"><i><b></b></i><code>score</code></span>
+      </div>
+      <div class="stage-card" id="scoreCard">
+        <div class="sc-head">
+          <span class="q">How frustrated is this customer?</span>
+          <code class="chip">score · N = 4</code>
+        </div>
+        <div class="score-read" data-sim>
+          <span class="score-v" id="scoreV">0.00</span>
+          <span class="score-l" id="scoreL">Calm or neutral</span>
+        </div>
+        <div
+          class="ruler"
+          id="ruler"
+          tabindex="0"
+          role="slider"
+          aria-label="Your guess for the frustration score. Release and the needle returns to Blink’s answer."
+          aria-valuemin="0"
+          aria-valuemax="1"
+          aria-valuenow="0"
+        >
+          <div class="ruler-in" id="rulerIn">
+            <div class="bars" id="bars" data-sim></div>
+            <div class="ticks" id="ticks" aria-hidden="true"></div>
+            <div class="r-ax" id="rAx" data-axis aria-hidden="true"></div>
+            <div class="rub" id="rub" aria-hidden="true"></div>
+            <div class="guess" id="guess" data-sim><span>your guess</span></div>
+            <div class="needle" id="needle" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="sc-foot">
+          <p class="score-math" data-sim>0.04·0 + 0.10·⅓ + 0.31·⅔ + 0.55·1 = 0.79</p>
+          <code class="ts">
+            <b>answers.frustration.score</b>: number <span style="color:var(--mute)">// 0..1, weighted</span>
+          </code>
+          <div class="score-act">
+            <span class="sim-lbl">Illustrative replay · run the live demo above for real numbers</span>
+            <button class="pill pill-line sm" id="replay" type="button">Replay</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ch-beats">
+      <article class="beat">
+        <h2 class="ch-name" id="ch3-h">score</h2>
+        <h3>Ordinal scoring</h3>
+        <p>
+          Describe 3 to 10 levels in plain words. Here, four levels of frustration for the same
+          ticket, from “Calm or neutral” to “Very angry and threatening to cancel”.
+        </p>
+      </article>
+      <article class="beat">
+        <h3>How the scores are distributed</h3>
+        <p>
+          Blink scores every level at once. The bars are that distribution. Nothing gets rounded to
+          the nearest label.
+        </p>
+      </article>
+      <article class="beat">
+        <h3>Calculating the expected value</h3>
+        <p>
+          Probability times level, summed, on a 0 to 1 ruler. Drag the ruler to place your own
+          guess. Let go and the needle returns to Blink’s answer.
+        </p>
+      </article>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import BenchApp from '../components/BenchApp';
+---
+
+<BaseLayout
+  title="Benchmark your device · Blink"
+  description="Measure real cold and warm Blink inference latency, batch scaling, and edge-case checks locally in your browser."
+>
+  <Header isHome={false} />
+  <main id="main" class="wrap py-12 sm:py-16">
+    <div class="max-w-4xl">
+      <a class="text-link text-sm text-[var(--ink2)]" href="/#play">
+        <span aria-hidden="true">←</span> Back to Blink
+      </a>
+      <h1
+        class="mt-4 font-medium tracking-[-0.04em] text-[var(--ink)]"
+        style="font-size:clamp(38px,6vw,72px);line-height:1.02"
+      >
+        Benchmark <em>your device.</em>
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--ink2)]">
+        Run a fixed set of <code>noul</code>, <code>choice</code> and <code>score</code> questions
+        locally in a Web Worker. Keep this tab open and in the foreground while the test runs.
+      </p>
+      <div class="mt-10">
+        <BenchApp client:load />
+      </div>
+    </div>
+  </main>
+
+  <script>
+    import { initHeaderMenu } from '../lib/landing-client';
+    initHeaderMenu();
+  </script>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import { EXPERIMENTS } from '../data/blink-data';
+---
+
+<section class="section wrap" id="demos" aria-labelledby="demos-h">
+  <h2 class="big" id="demos-h">Experiments</h2>
+  <div class="demos">
+    {
+      EXPERIMENTS.map((item) => (
+        <a class="dm" href={item.href} data-reveal>
+          <div class="dm-vis hp" aria-hidden="true">
+            <canvas data-plate={item.plate} />
+          </div>
+          <div class="dm-top">
+            <h3>{item.title}</h3>
+            <span aria-hidden="true">{item.arrow}</span>
+          </div>
+          <p>{item.description}</p>
+        </a>
+      ))
+    }
+  </div>
+</section>

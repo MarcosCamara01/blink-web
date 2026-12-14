@@ -1,0 +1,87 @@
+---
+const codeHtml = `<span class="k">import</span> { <span class="f">createDecisionEngine</span> } <span class="k">from</span> <span class="s">'./src/engine/index.ts'</span>;
+
+<span class="k">const</span> engine = <span class="k">await</span> <span class="f">createDecisionEngine</span>({
+  profile: <span class="s">'blink-v3'</span>, <span class="c">// or 'blink-native-10mb', 'blink-v2-pro', 'blink-v2-nano'</span>
+  device: <span class="s">'webgpu'</span>,
+});
+
+<span class="k">const</span> { answers, metrics } = <span class="k">await</span> engine.<span class="f">decide</span>({
+  state: {
+    subject: <span class="s">'Order #4821 arrived broken'</span>,
+    message: <span class="s">'I want to return it and get my money back today.'</span>,
+  },
+  questions: {
+    wantsRefund: {
+      type: <span class="s">'noul'</span>,
+      instructions: <span class="s">'Is the customer asking for a refund?'</span>,
+    },
+    department: {
+      type: <span class="s">'choice'</span>,
+      instructions: <span class="s">'Which department should handle this ticket?'</span>,
+      criteria: {
+        billing: <span class="s">'Billing and refunds'</span>,
+        shipping: <span class="s">'Shipping and logistics'</span>,
+        tech: <span class="s">'Technical support'</span>,
+      },
+    },
+    urgency: {
+      type: <span class="s">'score'</span>,
+      instructions: <span class="s">'Ticket urgency level'</span>,
+      criteria: [<span class="s">'Low'</span>, <span class="s">'Medium'</span>, <span class="s">'High'</span>, <span class="s">'Critical'</span>],
+    },
+  },
+});
+
+<span class="hl" data-hl="0">answers.wantsRefund.noul;   <span class="c">// number, 0..1 calibrated probability</span></span>
+<span class="hl" data-hl="1">answers.department.choice;  <span class="c">// 'billing' | 'shipping' | 'tech'</span></span>
+<span class="hl" data-hl="2">answers.urgency.score;      <span class="c">// number, 0..1 weighted score</span></span>
+metrics.totalMs;            <span class="c">// ms</span>
+<span class="k">await</span> engine.<span class="f">dispose</span>();`;
+---
+
+<section class="section wrap" id="code" aria-labelledby="code-h">
+  <div class="code-grid">
+    <div class="code-side">
+      <h2 class="big" id="code-h">Using Blink in TypeScript</h2>
+      <p class="lede">
+        Run Blink in a Web Worker. This example uses blink-v3 with WebGPU. The engine returns typed
+        answers and timing for the batch.
+      </p>
+      <div class="setup">
+        <b>From the Blink repository</b>
+        <code>pnpm install<br />pnpm dev</code>
+        <span>
+          Keep the model files in <code>public/models/</code>. Run this example from a TypeScript
+          entry at the project root.
+        </span>
+      </div>
+      <div class="types">
+        <div class="type-row" data-hl="0">
+          <code>answers.wantsRefund.noul</code>
+          <span>number, 0..1</span>
+        </div>
+        <div class="type-row" data-hl="1">
+          <code>answers.department.choice</code>
+          <span>'billing' | 'shipping' | 'tech'</span>
+        </div>
+        <div class="type-row" data-hl="2">
+          <code>answers.urgency.score</code>
+          <span>number, 0..1</span>
+        </div>
+      </div>
+    </div>
+    <div class="card codecard" data-reveal>
+      <div class="code-top">
+        <span class="fn">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>triage.ts
+        </span>
+        <button class="pill pill-line sm" id="copy" type="button" aria-label="Copy code">
+          <span aria-hidden="true">Copy</span>
+          <span role="status"></span>
+        </button>
+      </div>
+      <pre id="codeBlock"><code set:html={codeHtml} /></pre>
+    </div>
+  </div>
+</section>
